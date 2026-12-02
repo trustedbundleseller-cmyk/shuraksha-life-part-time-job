@@ -8,61 +8,340 @@
 <title>SHURAKSHA LIFE</title>
 
 <style>
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
  margin:0;
- min-height:100vh;
  font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#102b4c,#1769aa);
- display:flex;
- align-items:center;
- justify-content:center;
+ background:#f2f5fa;
+ color:#17263b;
+}
+
+header{
+ background:linear-gradient(120deg,#102b4c,#1769aa);
  color:white;
+ padding:25px 15px;
+ text-align:center;
+}
+
+.brand{
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:1px;
 }
 
 .container{
- text-align:center;
- padding:25px;
- width:100%;
+ max-width:500px;
+ margin:30px auto;
+ padding:15px;
 }
 
-h1{
- font-size:32px;
- font-weight:800;
- letter-spacing:1px;
- margin-bottom:35px;
-}
-
-button{
- width:220px;
- padding:16px;
- border:0;
- border-radius:10px;
+.box{
  background:white;
- color:#12345a;
- font-size:17px;
- font-weight:bold;
- cursor:not-allowed;
- opacity:0.9;
+ padding:23px;
+ border-radius:15px;
+ box-shadow:0 5px 20px #00000010;
+ margin-bottom:18px;
 }
 
+h2{
+ margin-top:0;
+ text-align:center;
+}
+
+label{
+ font-size:14px;
+ font-weight:bold;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccd6e2;
+ border-radius:9px;
+ margin:8px 0 16px;
+ font-size:15px;
+}
+
+.btn{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ background:#1769aa;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.switch{
+ text-align:center;
+ margin-top:18px;
+ color:#1769aa;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.message{
+ text-align:center;
+ font-size:14px;
+ margin-top:12px;
+ color:#d12d2d;
+}
+
+.hidden{
+ display:none!important;
+}
+
+.welcome{
+ background:linear-gradient(120deg,#102b4c,#1769aa);
+ color:white;
+ padding:22px;
+ border-radius:14px;
+ margin-bottom:20px;
+}
+
+.welcome h2{
+ text-align:left;
+ margin:0 0 8px;
+}
+
+.job{
+ background:white;
+ border:1px solid #e1e7ef;
+ border-radius:14px;
+ padding:20px;
+}
+
+.job h2{
+ text-align:left;
+ color:#12345a;
+}
+
+.job p{
+ color:#68778b;
+ line-height:1.6;
+}
+
+.apply{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:9px;
+ background:#1769aa;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+.logout{
+ margin-top:20px;
+ background:#eaf2fb;
+ color:#12345a;
+}
 </style>
 </head>
 
 <body>
 
+<header>
+ <div class="brand">SHURAKSHA LIFE</div>
+</header>
+
 <div class="container">
 
-<h1>SHURAKSHA LIFE</h1>
+<!-- SIGNUP PAGE -->
+<section id="signupPage" class="box">
+ <h2>Create Account</h2>
 
-<button type="button" disabled>
-APPLY NOW
-</button>
+ <form id="signupForm">
+
+  <label>Full Name</label>
+  <input id="signupName" type="text"
+   placeholder="Enter your name" required>
+
+  <label>Email Address</label>
+  <input id="signupEmail" type="email"
+   placeholder="Enter your email" required>
+
+  <label>Password</label>
+  <input id="signupPassword" type="password"
+   placeholder="Create password" minlength="6" required>
+
+  <button class="btn" type="submit">
+   CREATE ACCOUNT
+  </button>
+
+ </form>
+
+ <div class="switch" onclick="showLogin()">
+  Already have an account? Login
+ </div>
+
+ <div id="signupMessage" class="message"></div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="box hidden">
+ <h2>Login</h2>
+
+ <form id="loginForm">
+
+  <label>Email Address</label>
+  <input id="loginEmail" type="email"
+   placeholder="Enter your email" required>
+
+  <label>Password</label>
+  <input id="loginPassword" type="password"
+   placeholder="Enter your password" required>
+
+  <button class="btn" type="submit">
+   LOGIN
+  </button>
+
+ </form>
+
+ <div class="switch" onclick="showSignup()">
+  New User? Create Account
+ </div>
+
+ <div id="loginMessage" class="message"></div>
+</section>
+
+<!-- HOME PAGE AFTER LOGIN -->
+<section id="homePage" class="hidden">
+
+ <div class="welcome">
+  <h2>Welcome!</h2>
+  <div id="welcomeName"></div>
+  <p>Welcome to SHURAKSHA LIFE Part Time Job Platform.</p>
+ </div>
+
+ <div class="job">
+
+  <h2>Data Entry Job</h2>
+
+  <p>
+   Job Category: Part Time
+  </p>
+
+  <p>
+   Work Type: Data Entry
+  </p>
+
+  <p>
+   Job Details: Data entry work opportunity.
+   More information will be provided when applications open.
+  </p>
+
+  <button class="apply" type="button" disabled>
+   APPLY NOW
+  </button>
+
+ </div>
+
+ <button class="btn logout" onclick="logout()">
+  LOGOUT
+ </button>
+
+</section>
 
 </div>
+
+<script>
+
+function getUsers(){
+ return JSON.parse(localStorage.getItem("sl_users")||"[]");
+}
+
+function showSignup(){
+ signupPage.classList.remove("hidden");
+ loginPage.classList.add("hidden");
+ homePage.classList.add("hidden");
+}
+
+function showLogin(){
+ signupPage.classList.add("hidden");
+ loginPage.classList.remove("hidden");
+ homePage.classList.add("hidden");
+}
+
+function openHome(user){
+ signupPage.classList.add("hidden");
+ loginPage.classList.add("hidden");
+ homePage.classList.remove("hidden");
+
+ welcomeName.textContent=user.name;
+ localStorage.setItem("sl_current_user",JSON.stringify(user));
+}
+
+signupForm.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ let users=getUsers();
+
+ let name=signupName.value.trim();
+ let email=signupEmail.value.trim().toLowerCase();
+ let password=signupPassword.value;
+
+ if(users.some(u=>u.email===email)){
+  signupMessage.textContent="Email already registered. Please Login.";
+  return;
+ }
+
+ let user={
+  name:name,
+  email:email,
+  password:password
+ };
+
+ users.push(user);
+ localStorage.setItem("sl_users",JSON.stringify(users));
+
+ signupMessage.textContent="Account created successfully!";
+ openHome(user);
+});
+
+loginForm.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ let email=loginEmail.value.trim().toLowerCase();
+ let password=loginPassword.value;
+
+ let users=getUsers();
+
+ let user=users.find(u=>
+  u.email===email && u.password===password
+ );
+
+ if(!user){
+  loginMessage.textContent="Incorrect Email or Password.";
+  return;
+ }
+
+ loginMessage.textContent="";
+ openHome(user);
+});
+
+function logout(){
+ localStorage.removeItem("sl_current_user");
+ showLogin();
+}
+
+let savedUser=JSON.parse(
+ localStorage.getItem("sl_current_user")||"null"
+);
+
+if(savedUser){
+ openHome(savedUser);
+}else{
+ showSignup();
+}
+
+</script>
 
 </body>
 </html>
