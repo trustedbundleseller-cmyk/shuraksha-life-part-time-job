@@ -4,442 +4,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#12345a">
-<title>SHURAKSHA LIFE - Part Time Jobs</title>
+<meta name="theme-color" content="#102b4c">
+<title>SHURAKSHA LIFE</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
+
 body{
  margin:0;
+ min-height:100vh;
  font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#17263b;
-}
-header{
- background:linear-gradient(120deg,#102b4c,#1769aa);
- color:white;
- padding:22px 16px;
-}
-.container{
- max-width:950px;
- margin:auto;
- padding:0 15px;
-}
-.brand{font-size:23px;font-weight:bold}
-.tagline{font-size:12px;margin-top:5px}
-.hero{padding:30px 0 12px}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{line-height:1.5;color:#e1edff}
-nav{
+ background:linear-gradient(135deg,#102b4c,#1769aa);
  display:flex;
- gap:8px;
- overflow-x:auto;
- padding:15px 0;
-}
-nav button{
- border:0;
- padding:11px 14px;
- border-radius:9px;
- background:#ffffff25;
+ align-items:center;
+ justify-content:center;
  color:white;
- white-space:nowrap;
- font-weight:bold;
 }
-nav button.active{background:white;color:#12345a}
-main{max-width:950px;margin:20px auto;padding:0 15px}
-.panel{
- background:white;
- border:1px solid #e1e7ef;
- border-radius:14px;
- padding:18px;
- margin-bottom:16px;
-}
-h2{margin-top:0;font-size:21px}
-.muted{color:#68778b;font-size:14px;line-height:1.5}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:13px;
-}
-.job{
- border:1px solid #e1e7ef;
- border-radius:12px;
- padding:15px;
-}
-.job h3{margin:0 0 10px}
-.chip{
- display:inline-block;
- background:#edf4fc;
- color:#24517c;
- padding:6px 9px;
- border-radius:20px;
- font-size:12px;
- margin:3px;
-}
-.btn{
- background:#1769aa;
- color:white;
- border:0;
- border-radius:9px;
- padding:12px 16px;
- font-weight:bold;
- cursor:pointer;
-}
-.btn.secondary{background:#eaf2fb;color:#12345a}
-.full{width:100%}
-input,textarea{
+
+.container{
+ text-align:center;
+ padding:25px;
  width:100%;
- padding:12px;
- border:1px solid #ccd6e2;
- border-radius:9px;
- margin:7px 0 13px;
- font-size:15px;
 }
-label{font-size:13px;font-weight:bold}
-form{max-width:520px}
-.hidden{display:none!important}
-.notice{
- background:#fff8e7;
- border:1px solid #f1dfad;
+
+h1{
+ font-size:32px;
+ font-weight:800;
+ letter-spacing:1px;
+ margin-bottom:35px;
+}
+
+button{
+ width:220px;
+ padding:16px;
+ border:0;
  border-radius:10px;
- padding:13px;
- font-size:13px;
- line-height:1.5;
+ background:white;
+ color:#12345a;
+ font-size:17px;
+ font-weight:bold;
+ cursor:not-allowed;
+ opacity:0.9;
 }
-footer{text-align:center;color:#68778b;font-size:12px;padding:25px}
+
 </style>
 </head>
 
 <body>
 
-<header>
 <div class="container">
- <div class="brand">SHURAKSHA LIFE</div>
- <div class="tagline">PART TIME JOB PLATFORM</div>
 
- <nav>
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('jobs',this)">Available Jobs</button>
-  <button onclick="showPage('applications',this)">My Applications</button>
-  <button onclick="showPage('profile',this)">My Profile</button>
-  <button onclick="showPage('account',this)">Login / Signup</button>
- </nav>
+<h1>SHURAKSHA LIFE</h1>
 
- <div class="hero">
-  <h1>Find Your Next Opportunity</h1>
-  <p>Explore part-time opportunities and apply online.</p>
- </div>
+<button type="button" disabled>
+APPLY NOW
+</button>
+
 </div>
-</header>
-
-<main>
-
-<section id="home" class="page">
- <div class="panel">
-  <h2>Welcome to SHURAKSHA LIFE</h2>
-  <p class="muted">Find opportunities, explore jobs and submit your applications.</p>
-  <button class="btn" onclick="showPage('jobs')">Explore Jobs</button>
- </div>
-
- <div class="notice">
-  Safety Notice: Never pay money to get a job.
-  Verify job details before sharing personal information.
- </div>
-
- <div class="panel">
-  <h2>Latest Jobs</h2>
-  <div id="homeJobs" class="cards"></div>
- </div>
-</section>
-
-<section id="jobs" class="page hidden">
- <div class="panel">
-  <h2>Available Jobs</h2>
-  <p class="muted">Jobs published by SHURAKSHA LIFE.</p>
-  <div id="jobList" class="cards"></div>
- </div>
-</section>
-
-<section id="detail" class="page hidden">
- <div class="panel">
-  <button class="btn secondary" onclick="showPage('jobs')">Back</button>
-  <div id="jobDetail"></div>
- </div>
-</section>
-
-<section id="applications" class="page hidden">
- <div class="panel">
-  <h2>My Applications</h2>
-  <div id="myApps" class="muted">Please login first.</div>
- </div>
-</section>
-
-<section id="profile" class="page hidden">
- <div class="panel">
-  <h2>My Profile</h2>
-  <div id="profileInfo" class="muted">Please login first.</div>
- </div>
-</section>
-
-<section id="account" class="page hidden">
- <div class="panel">
-  <h2>Signup</h2>
-  <form id="signupForm">
-   <label>Full Name</label>
-   <input id="suName" required>
-
-   <label>Email</label>
-   <input id="suEmail" type="email" required>
-
-   <label>Password</label>
-   <input id="suPass" type="password" minlength="6" required>
-
-   <button class="btn full">Create Account</button>
-  </form>
-
-  <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
-
-  <h2>Login</h2>
-  <form id="loginForm">
-   <label>Email</label>
-   <input id="liEmail" type="email" required>
-
-   <label>Password</label>
-   <input id="liPass" type="password" required>
-
-   <button class="btn secondary full">Login</button>
-  </form>
-
-  <button id="logoutBtn" class="btn secondary hidden" onclick="logout()">Logout</button>
-  <p id="accountMsg" class="muted"></p>
- </div>
-</section>
-
-<section id="apply" class="page hidden">
- <div class="panel">
-  <h2>Apply for Job</h2>
-  <p id="applyTitle" class="muted"></p>
-
-  <form id="applyForm">
-   <label>Full Name</label>
-   <input id="apName" required>
-
-   <label>Mobile Number</label>
-   <input id="apPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
-
-   <label>Why are you suitable for this job?</label>
-   <textarea id="apMessage" rows="4" required></textarea>
-
-   <button class="btn full">Submit Application</button>
-  </form>
-  <p id="applyMsg" class="muted"></p>
- </div>
-</section>
-
-</main>
-
-<footer>
-© <span id="year"></span> SHURAKSHA LIFE
-</footer>
-
-<script>
-const jobs=[
- {
-  id:"SLJ001",
-  title:"Customer Support Assistant",
-  type:"Part-time",
-  location:"Remote",
-  hours:"Flexible Hours",
-  description:"Assist customers with basic support tasks. Good communication skills are useful."
- },
- {
-  id:"SLJ002",
-  title:"Data Entry Assistant",
-  type:"Part-time",
-  location:"Remote",
-  hours:"3-4 Hours Daily",
-  description:"Enter and review information carefully. Basic typing skills are required."
- },
- {
-  id:"SLJ003",
-  title:"Social Media Assistant",
-  type:"Part-time",
-  location:"Remote",
-  hours:"Flexible Hours",
-  description:"Help prepare social media posts and handle routine queries."
- }
-];
-
-let currentUser=JSON.parse(localStorage.getItem("slj_user")||"null");
-let selectedJob=null;
-
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button) button.classList.add("active");
-
- if(id==="applications") renderApps();
- if(id==="profile") renderProfile();
-
- window.scrollTo(0,0);
-}
-
-function card(job){
- return `
- <div class="job">
-  <h3>${job.title}</h3>
-  <span class="chip">${job.type}</span>
-  <span class="chip">${job.location}</span>
-  <p class="muted">${job.hours}</p>
-  <button class="btn full" onclick="openJob('${job.id}')">View Details</button>
- </div>`;
-}
-
-function renderJobs(){
- document.getElementById("jobList").innerHTML=jobs.map(card).join("");
- document.getElementById("homeJobs").innerHTML=jobs.slice(0,2).map(card).join("");
-}
-
-function openJob(id){
- selectedJob=jobs.find(j=>j.id===id);
-
- document.getElementById("jobDetail").innerHTML=`
- <h2 style="margin-top:20px">${selectedJob.title}</h2>
- <span class="chip">${selectedJob.type}</span>
- <span class="chip">${selectedJob.location}</span>
- <p>${selectedJob.description}</p>
- <p><b>Working Hours:</b> ${selectedJob.hours}</p>
- <div class="notice">Never pay a registration fee or job confirmation fee.</div>
- <br>
- <button class="btn" onclick="startApply()">Apply Now</button>
- `;
-
- showPage("detail");
-}
-
-function startApply(){
- if(!currentUser){
-  document.getElementById("accountMsg").textContent="Please login before applying.";
-  showPage("account");
-  return;
- }
-
- document.getElementById("applyTitle").textContent="Job: "+selectedJob.title;
- document.getElementById("apName").value=currentUser.name;
- showPage("apply");
-}
-
-document.getElementById("signupForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- let users=JSON.parse(localStorage.getItem("slj_users")||"[]");
- let email=document.getElementById("suEmail").value.trim().toLowerCase();
-
- if(users.some(u=>u.email===email)){
-  document.getElementById("accountMsg").textContent="Email already registered.";
-  return;
- }
-
- let user={
-  name:document.getElementById("suName").value.trim(),
-  email:email,
-  pass:document.getElementById("suPass").value
- };
-
- users.push(user);
- localStorage.setItem("slj_users",JSON.stringify(users));
- loginUser(user);
-});
-
-document.getElementById("loginForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- let users=JSON.parse(localStorage.getItem("slj_users")||"[]");
- let email=document.getElementById("liEmail").value.trim().toLowerCase();
- let pass=document.getElementById("liPass").value;
-
- let user=users.find(u=>u.email===email&&u.pass===pass);
-
- if(!user){
-  document.getElementById("accountMsg").textContent="Incorrect email or password.";
-  return;
- }
-
- loginUser(user);
-});
-
-function loginUser(user){
- currentUser={name:user.name,email:user.email};
- localStorage.setItem("slj_user",JSON.stringify(currentUser));
- updateAccount();
- showPage("jobs");
-}
-
-function logout(){
- currentUser=null;
- localStorage.removeItem("slj_user");
- updateAccount();
- showPage("home");
-}
-
-function updateAccount(){
- document.getElementById("logoutBtn").classList.toggle("hidden",!currentUser);
-}
-
-function renderApps(){
- if(!currentUser){
-  document.getElementById("myApps").textContent="Please login first.";
-  return;
- }
-
- let apps=JSON.parse(localStorage.getItem("slj_apps")||"[]")
- .filter(a=>a.email===currentUser.email);
-
- document.getElementById("myApps").innerHTML=apps.length
- ?apps.map(a=>`<div class="job" style="margin:10px 0">
- <b>${a.title}</b><p class="muted">Applied: ${a.date}</p>
- <span class="chip">Submitted - Demo</span></div>`).join("")
- :"No applications submitted yet.";
-}
-
-function renderProfile(){
- document.getElementById("profileInfo").innerHTML=currentUser
- ?`<p><b>Name:</b> ${currentUser.name}</p>
- <p><b>Email:</b> ${currentUser.email}</p>`
- :"Please login first.";
-}
-
-document.getElementById("applyForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- if(!currentUser||!selectedJob)return;
-
- let apps=JSON.parse(localStorage.getItem("slj_apps")||"[]");
-
- apps.push({
-  email:currentUser.email,
-  title:selectedJob.title,
-  phone:document.getElementById("apPhone").value,
-  message:document.getElementById("apMessage").value,
-  date:new Date().toLocaleDateString()
- });
-
- localStorage.setItem("slj_apps",JSON.stringify(apps));
-
- document.getElementById("applyMsg").textContent="Application saved in this browser preview.";
- this.reset();
-
- setTimeout(()=>showPage("applications"),700);
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-renderJobs();
-updateAccount();
-</script>
 
 </body>
 </html>
-
