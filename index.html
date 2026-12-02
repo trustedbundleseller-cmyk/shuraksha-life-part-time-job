@@ -5,143 +5,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b4c">
+<meta name="description" content="SHURAKSHA LIFE Part Time Job Platform">
 <title>SHURAKSHA LIFE</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f2f5fa;
  color:#17263b;
 }
-
 header{
  background:linear-gradient(120deg,#102b4c,#1769aa);
  color:white;
  padding:25px 15px;
  text-align:center;
 }
-
-.brand{
- font-size:27px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-.container{
- max-width:500px;
- margin:30px auto;
- padding:15px;
-}
-
+.brand{font-size:27px;font-weight:bold;letter-spacing:1px}
+.container{max-width:550px;margin:25px auto;padding:15px}
 .box{
- background:white;
- padding:23px;
- border-radius:15px;
- box-shadow:0 5px 20px #00000010;
- margin-bottom:18px;
+ background:white;padding:23px;border-radius:15px;
+ box-shadow:0 5px 20px #00000010;margin-bottom:18px;
 }
-
-h2{
- margin-top:0;
- text-align:center;
-}
-
-label{
- font-size:14px;
- font-weight:bold;
-}
-
+h2{text-align:center;margin-top:0}
+h3{color:#12345a}
+label{font-size:14px;font-weight:bold}
 input{
- width:100%;
- padding:14px;
- border:1px solid #ccd6e2;
- border-radius:9px;
- margin:8px 0 16px;
- font-size:15px;
+ width:100%;padding:14px;border:1px solid #ccd6e2;
+ border-radius:9px;margin:8px 0 16px;font-size:15px;
 }
-
 .btn{
- width:100%;
- padding:14px;
- border:0;
- border-radius:9px;
- background:#1769aa;
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#1769aa;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:8px;
 }
-
 .switch{
- text-align:center;
- margin-top:18px;
- color:#1769aa;
- font-weight:bold;
- cursor:pointer;
+ text-align:center;margin-top:18px;color:#1769aa;
+ font-weight:bold;cursor:pointer;
 }
-
-.message{
- text-align:center;
- font-size:14px;
- margin-top:12px;
- color:#d12d2d;
-}
-
-.hidden{
- display:none!important;
-}
-
+.message{text-align:center;font-size:14px;margin-top:12px;color:#d12d2d}
+.hidden{display:none!important}
 .welcome{
  background:linear-gradient(120deg,#102b4c,#1769aa);
- color:white;
- padding:22px;
- border-radius:14px;
- margin-bottom:20px;
+ color:white;padding:22px;border-radius:14px;margin-bottom:20px;
 }
-
-.welcome h2{
- text-align:left;
- margin:0 0 8px;
-}
-
+.welcome h2{text-align:left;margin:0 0 8px}
 .job{
- background:white;
- border:1px solid #e1e7ef;
- border-radius:14px;
- padding:20px;
+ background:white;border:1px solid #e1e7ef;
+ border-radius:14px;padding:20px;
 }
-
-.job h2{
- text-align:left;
- color:#12345a;
-}
-
-.job p{
- color:#68778b;
- line-height:1.6;
-}
-
+.job h2{text-align:left;color:#12345a}
+.job p{color:#68778b;line-height:1.6}
 .apply{
- width:100%;
- padding:15px;
- border:0;
- border-radius:9px;
- background:#1769aa;
- color:white;
- font-weight:bold;
- font-size:16px;
- opacity:.6;
- cursor:not-allowed;
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#1769aa;color:white;font-weight:bold;
+ font-size:16px;opacity:.6;cursor:not-allowed;
 }
-
-.logout{
- margin-top:20px;
- background:#eaf2fb;
- color:#12345a;
+.logout{background:#eaf2fb;color:#12345a}
+footer{
+ text-align:center;padding:15px 5px;color:#52647a;
+ font-size:13px;line-height:2;
 }
+footer a{color:#1769aa;text-decoration:none;font-weight:bold}
+.legal p,.legal li{
+ line-height:1.7;color:#52647a;font-size:14px;
+}
+.legal h3{margin-top:22px}
+.back{background:#eaf2fb;color:#12345a;margin-bottom:15px}
+.notice{
+ background:#fff6df;border:1px solid #f0d58b;
+ padding:12px;border-radius:9px;font-size:13px;
+ line-height:1.6;margin:15px 0;
+}
+.danger{background:#c62828}
+.small{font-size:12px;color:#718096;line-height:1.6}
+.email-link{color:#1769aa;word-break:break-word}
 </style>
 </head>
 
@@ -149,6 +88,7 @@ input{
 
 <header>
  <div class="brand">SHURAKSHA LIFE</div>
+ <div>Part Time Job Platform</div>
 </header>
 
 <div class="container">
@@ -158,7 +98,6 @@ input{
  <h2>Create Account</h2>
 
  <form id="signupForm">
-
   <label>Full Name</label>
   <input id="signupName" type="text"
    placeholder="Enter your name" required>
@@ -171,13 +110,10 @@ input{
   <input id="signupPassword" type="password"
    placeholder="Create password" minlength="6" required>
 
-  <button class="btn" type="submit">
-   CREATE ACCOUNT
-  </button>
-
+  <button class="btn" type="submit">CREATE ACCOUNT</button>
  </form>
 
- <div class="switch" onclick="showLogin()">
+ <div class="switch" id="goLogin">
   Already have an account? Login
  </div>
 
@@ -189,7 +125,6 @@ input{
  <h2>Login</h2>
 
  <form id="loginForm">
-
   <label>Email Address</label>
   <input id="loginEmail" type="email"
    placeholder="Enter your email" required>
@@ -198,20 +133,17 @@ input{
   <input id="loginPassword" type="password"
    placeholder="Enter your password" required>
 
-  <button class="btn" type="submit">
-   LOGIN
-  </button>
-
+  <button class="btn" type="submit">LOGIN</button>
  </form>
 
- <div class="switch" onclick="showSignup()">
+ <div class="switch" id="goSignup">
   New User? Create Account
  </div>
 
  <div id="loginMessage" class="message"></div>
 </section>
 
-<!-- HOME PAGE AFTER LOGIN -->
+<!-- HOME PAGE -->
 <section id="homePage" class="hidden">
 
  <div class="welcome">
@@ -221,108 +153,384 @@ input{
  </div>
 
  <div class="job">
-
   <h2>Data Entry Job</h2>
-
+  <p><b>Job Category:</b> Part Time</p>
+  <p><b>Work Type:</b> Data Entry</p>
+  <p><b>Job Status:</b> Applications Not Open</p>
   <p>
-   Job Category: Part Time
-  </p>
-
-  <p>
-   Work Type: Data Entry
-  </p>
-
-  <p>
-   Job Details: Data entry work opportunity.
-   More information will be provided when applications open.
+   Job details, eligibility, working hours and payment
+   information will be published when a verified job
+   opportunity becomes available.
   </p>
 
   <button class="apply" type="button" disabled>
    APPLY NOW
   </button>
 
+  <p class="small">
+   Applications are currently closed. No job application
+   is being accepted at this time.
+  </p>
  </div>
 
- <button class="btn logout" onclick="logout()">
-  LOGOUT
+ <button class="btn logout" id="logoutBtn">LOGOUT</button>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacyPage" class="box legal hidden">
+ <button class="btn back" data-home>← Back</button>
+ <h2>Privacy Policy</h2>
+ <p><b>Last Updated:</b> December 2, 2026</p>
+
+ <p>
+ SHURAKSHA LIFE respects your privacy. This policy explains
+ how information is handled by the current demo version
+ of our website.
+ </p>
+
+ <h3>1. Information We Collect</h3>
+ <p>
+ The current demo asks for your name, email address and
+ password when you create an account.
+ </p>
+
+ <h3>2. How Information Is Stored</h3>
+ <p>
+ In this demo version, account information is stored in
+ your browser's local storage on your device. It is not
+ connected to a secure online account database.
+ </p>
+
+ <h3>3. Password Security</h3>
+ <p>
+ This demo version does not provide secure password storage.
+ Do not use your real or reused password. Do not enter
+ sensitive personal information.
+ </p>
+
+ <h3>4. Sharing of Information</h3>
+ <p>
+ The current demo does not intentionally send account
+ information to SHURAKSHA LIFE servers or third-party
+ advertising services.
+ </p>
+
+ <h3>5. Cookies and Advertising</h3>
+ <p>
+ This demo does not intentionally use advertising cookies
+ or display third-party advertisements.
+ </p>
+
+ <h3>6. Children's Privacy</h3>
+ <p>
+ This platform is intended for adults aged 18 and above.
+ It is not designed for children.
+ </p>
+
+ <h3>7. Data Deletion</h3>
+ <p>
+ You can use the Account Deletion option to remove the
+ locally stored demo account from this browser.
+ </p>
+
+ <h3>8. Policy Changes</h3>
+ <p>
+ This policy may be updated when new features or secure
+ account services are introduced.
+ </p>
+
+ <h3>9. Contact</h3>
+ <p>
+ For privacy questions or account deletion support,
+ contact us at:
+ </p>
+
+ <p>
+ <a class="email-link"
+ href="mailto:shurakshalifeparttimejobb@gmail.com">
+ shurakshalifeparttimejobb@gmail.com
+ </a>
+ </p>
+</section>
+
+<!-- ACCOUNT DELETION -->
+<section id="deletePage" class="box legal hidden">
+ <button class="btn back" data-home>← Back</button>
+ <h2>Account Deletion</h2>
+
+ <p>
+ You can delete your SHURAKSHA LIFE demo account and
+ locally stored account information from this browser.
+ </p>
+
+ <h3>What will be deleted?</h3>
+ <ul>
+  <li>Your locally stored demo name and email.</li>
+  <li>Your locally stored demo password.</li>
+  <li>Your current login session.</li>
+ </ul>
+
+ <div class="notice">
+ This action only deletes the demo account saved in this
+ browser. It does not delete information stored elsewhere
+ or an account on a future server-based version.
+ </div>
+
+ <button class="btn danger" id="deleteAccountBtn">
+ DELETE MY ACCOUNT
  </button>
 
+ <div id="deleteMessage" class="message"></div>
+
+ <h3>Need Help?</h3>
+ <p>
+ Contact:
+ <a class="email-link"
+ href="mailto:shurakshalifeparttimejobb@gmail.com">
+ shurakshalifeparttimejobb@gmail.com
+ </a>
+ </p>
 </section>
+
+<!-- JOB TERMS -->
+<section id="termsPage" class="box legal hidden">
+ <button class="btn back" data-home>← Back</button>
+ <h2>Job Details & Terms</h2>
+
+ <h3>1. Current Job Status</h3>
+ <p>
+ The Data Entry Job shown on this website is currently
+ an informational placeholder. Applications are not open.
+ </p>
+
+ <h3>2. Job Information</h3>
+ <p>
+ When a genuine job opportunity becomes available, we
+ will publish its duties, eligibility, working hours,
+ location or remote-work status and application process.
+ </p>
+
+ <h3>3. Payment and Earnings</h3>
+ <p>
+ No salary, income or payment is currently promised.
+ Any future payment terms will be clearly stated in
+ the relevant job listing.
+ </p>
+
+ <h3>4. Fees</h3>
+ <p>
+ Do not pay anyone claiming to offer guaranteed employment
+ through this demo platform. Any future legitimate fee,
+ if applicable, must be clearly disclosed and lawful.
+ </p>
+
+ <h3>5. Accurate Information</h3>
+ <p>
+ Applicants must provide accurate information when
+ applications are opened.
+ </p>
+
+ <h3>6. No Guarantee</h3>
+ <p>
+ Creating an account does not guarantee a job, selection,
+ income or employment.
+ </p>
+
+ <h3>7. Changes</h3>
+ <p>
+ Job details and terms may be updated when verified
+ opportunities are published.
+ </p>
+
+ <h3>8. Contact</h3>
+ <p>
+ <a class="email-link"
+ href="mailto:shurakshalifeparttimejobb@gmail.com">
+ shurakshalifeparttimejobb@gmail.com
+ </a>
+ </p>
+</section>
+
+<!-- PLAY STORE INFORMATION -->
+<section id="playInfoPage" class="box legal hidden">
+ <button class="btn back" data-home>← Back</button>
+ <h2>App Information</h2>
+
+ <h3>Data Safety</h3>
+ <p>
+ Current demo: account details are stored in browser local
+ storage. This version does not intentionally transmit
+ them to a server. The final Play Console declaration
+ must be completed again after the production app and
+ its SDKs are finalized.
+ </p>
+
+ <h3>Content Rating</h3>
+ <p>
+ Complete Google's official content rating questionnaire
+ in Play Console based on the final app's actual content
+ and features. This page is not an assigned rating.
+ </p>
+
+ <h3>Target Audience</h3>
+ <p>
+ Proposed audience: adults aged 18 and above. Confirm
+ the intended audience and actual app content in
+ Play Console before submission.
+ </p>
+
+ <h3>Ads Declaration</h3>
+ <p>
+ Current demo: no advertisements are intentionally
+ displayed. If ads are added later, update the
+ Play Console declaration.
+ </p>
+
+ <h3>App Access Instructions</h3>
+ <p>
+ The current demo requires an account. A reviewer can
+ create a test account using the Create Account screen.
+ For the final release, provide working review credentials
+ or another review access method if login is required.
+ </p>
+
+ <h3>Account Deletion</h3>
+ <p>
+ The demo provides a local account deletion option.
+ A production account system must also provide a way
+ to request deletion of the account and associated
+ server-side data, including an accessible web deletion
+ resource if required by Google Play.
+ </p>
+
+ <h3>Developer Contact</h3>
+ <p>
+ <a class="email-link"
+ href="mailto:shurakshalifeparttimejobb@gmail.com">
+ shurakshalifeparttimejobb@gmail.com
+ </a>
+ </p>
+</section>
+
+<!-- FOOTER -->
+<footer id="siteFooter">
+ <a href="#" data-page="privacyPage">Privacy Policy</a> |
+ <a href="#" data-page="deletePage">Delete Account</a>
+ <br>
+ <a href="#" data-page="termsPage">Job Terms</a> |
+ <a href="#" data-page="playInfoPage">App Information</a>
+
+ <p>
+ Support:
+ <a href="mailto:shurakshalifeparttimejobb@gmail.com">
+ shurakshalifeparttimejobb@gmail.com
+ </a>
+ </p>
+
+ <p>© 2026 SHURAKSHA LIFE. All rights reserved.</p>
+</footer>
 
 </div>
 
 <script>
+const $ = id => document.getElementById(id);
+
+const pages = [
+ "signupPage",
+ "loginPage",
+ "homePage",
+ "privacyPage",
+ "deletePage",
+ "termsPage",
+ "playInfoPage"
+];
+
+function showPage(pageId){
+ pages.forEach(id => $(id).classList.add("hidden"));
+ $(pageId).classList.remove("hidden");
+
+ $("siteFooter").classList.toggle(
+  "hidden",
+  pageId === "homePage"
+ );
+}
 
 function getUsers(){
- return JSON.parse(localStorage.getItem("sl_users")||"[]");
+ try{
+  return JSON.parse(localStorage.getItem("sl_users") || "[]");
+ }catch(e){
+  return [];
+ }
 }
 
 function showSignup(){
- signupPage.classList.remove("hidden");
- loginPage.classList.add("hidden");
- homePage.classList.add("hidden");
+ showPage("signupPage");
 }
 
 function showLogin(){
- signupPage.classList.add("hidden");
- loginPage.classList.remove("hidden");
- homePage.classList.add("hidden");
+ showPage("loginPage");
 }
 
 function openHome(user){
- signupPage.classList.add("hidden");
- loginPage.classList.add("hidden");
- homePage.classList.remove("hidden");
+ showPage("homePage");
+ $("welcomeName").textContent = user.name;
 
- welcomeName.textContent=user.name;
- localStorage.setItem("sl_current_user",JSON.stringify(user));
+ localStorage.setItem(
+  "sl_current_user",
+  JSON.stringify({
+   name:user.name,
+   email:user.email
+  })
+ );
 }
 
-signupForm.addEventListener("submit",function(e){
+$("goLogin").addEventListener("click",showLogin);
+$("goSignup").addEventListener("click",showSignup);
+
+$("signupForm").addEventListener("submit",function(e){
  e.preventDefault();
 
- let users=getUsers();
+ const users = getUsers();
+ const name = $("signupName").value.trim();
+ const email = $("signupEmail").value.trim().toLowerCase();
+ const password = $("signupPassword").value;
 
- let name=signupName.value.trim();
- let email=signupEmail.value.trim().toLowerCase();
- let password=signupPassword.value;
-
- if(users.some(u=>u.email===email)){
-  signupMessage.textContent="Email already registered. Please Login.";
+ if(users.some(u => u.email === email)){
+  $("signupMessage").textContent =
+   "Email already registered. Please Login.";
   return;
  }
 
- let user={
-  name:name,
-  email:email,
-  password:password
- };
+ const user = {name,email,password};
 
  users.push(user);
- localStorage.setItem("sl_users",JSON.stringify(users));
 
- signupMessage.textContent="Account created successfully!";
+ localStorage.setItem(
+  "sl_users",
+  JSON.stringify(users)
+ );
+
+ $("signupMessage").textContent = "";
  openHome(user);
 });
 
-loginForm.addEventListener("submit",function(e){
+$("loginForm").addEventListener("submit",function(e){
  e.preventDefault();
 
- let email=loginEmail.value.trim().toLowerCase();
- let password=loginPassword.value;
+ const email = $("loginEmail").value.trim().toLowerCase();
+ const password = $("loginPassword").value;
 
- let users=getUsers();
-
- let user=users.find(u=>
-  u.email===email && u.password===password
+ const user = getUsers().find(u =>
+  u.email === email && u.password === password
  );
 
  if(!user){
-  loginMessage.textContent="Incorrect Email or Password.";
+  $("loginMessage").textContent =
+   "Incorrect Email or Password.";
   return;
  }
 
- loginMessage.textContent="";
+ $("loginMessage").textContent = "";
  openHome(user);
 });
 
@@ -331,16 +539,80 @@ function logout(){
  showLogin();
 }
 
-let savedUser=JSON.parse(
- localStorage.getItem("sl_current_user")||"null"
-);
+$("logoutBtn").addEventListener("click",logout);
 
-if(savedUser){
- openHome(savedUser);
-}else{
+document.querySelectorAll("[data-page]").forEach(link=>{
+ link.addEventListener("click",function(e){
+  e.preventDefault();
+  showPage(this.dataset.page);
+ });
+});
+
+document.querySelectorAll("[data-home]").forEach(button=>{
+ button.addEventListener("click",function(){
+  const current = localStorage.getItem("sl_current_user");
+
+  if(current){
+   try{
+    openHome(JSON.parse(current));
+   }catch(e){
+    showSignup();
+   }
+  }else{
+   showSignup();
+  }
+ });
+});
+
+$("deleteAccountBtn").addEventListener("click",function(){
+ const current = localStorage.getItem("sl_current_user");
+
+ if(!current){
+  $("deleteMessage").textContent =
+   "Please login first to delete your demo account.";
+  return;
+ }
+
+ if(!confirm("Are you sure you want to delete this demo account?")){
+  return;
+ }
+
+ try{
+  const user = JSON.parse(current);
+
+  const remaining = getUsers().filter(
+   u => u.email !== user.email
+  );
+
+  localStorage.setItem(
+   "sl_users",
+   JSON.stringify(remaining)
+  );
+
+  localStorage.removeItem("sl_current_user");
+
+  alert("Demo account deleted from this browser.");
+  showSignup();
+
+ }catch(e){
+  $("deleteMessage").textContent =
+   "Unable to delete account.";
+ }
+});
+
+try{
+ const savedUser = JSON.parse(
+  localStorage.getItem("sl_current_user") || "null"
+ );
+
+ if(savedUser && savedUser.name){
+  openHome(savedUser);
+ }else{
+  showSignup();
+ }
+}catch(e){
  showSignup();
 }
-
 </script>
 
 </body>
