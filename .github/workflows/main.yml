@@ -1,5 +1,5 @@
 
-name: Build SHURAKSHA LIFE APK
+name: Build SHURAKSHA LIFE APK and AAB
 
 on:
   workflow_dispatch:
@@ -145,14 +145,16 @@ jobs:
           }
           EOF
 
-      - name: Build APK
+      - name: Build APK and AAB
         run: |
           gradle wrapper --gradle-version 8.7
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug bundleRelease
 
-      - name: Upload APK
+      - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: SHURAKSHA-LIFE-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: SHURAKSHA-LIFE-APK-AAB
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/bundle/release/app-release.aab
